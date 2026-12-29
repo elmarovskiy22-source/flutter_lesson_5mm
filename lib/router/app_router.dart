@@ -6,9 +6,13 @@ part 'app_router.gr.dart';
 
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
+  AppRouter({required this.showOnBoard});
+
+  final bool showOnBoard;
+
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: OnBoardRoute.page, initial: true),
-    AutoRoute(page: MainRoute.page),
+    AutoRoute(page: OnBoardRoute.page, initial: showOnBoard),
+    AutoRoute(page: MainRoute.page, initial: !showOnBoard),
   ];
 }

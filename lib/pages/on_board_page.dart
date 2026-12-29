@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import '../models/on_board_model.dart';
 import '../router/app_router.dart';
+import '../utils/on_board_storage.dart';
 import '../widgets/on_board_widget.dart';
 
 @RoutePage()
@@ -29,6 +30,12 @@ class _OnBoardPageState extends State<OnBoardPage> {
     );
   }
 
+  Future<void> _finishOnBoard() async {
+    await OnBoardStorage.markSeen();
+    if (!mounted) return;
+    context.router.replace(const MainRoute());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -45,12 +52,12 @@ class _OnBoardPageState extends State<OnBoardPage> {
               isVisibleSkip: !isFinish,
               onStart: () {
                 if (isFinish) {
-                  context.router.replace(const MainRoute());
+                  _finishOnBoard();
                 } else {
                   _goToPage(index + 1);
                 }
               },
-              onSkip: () => _goToPage(listOnBoard.length - 1),
+              onSkip: _finishOnBoard,
             );
           },
         ),

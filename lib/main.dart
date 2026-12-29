@@ -1,14 +1,19 @@
 import 'package:flutter/material.dart';
 import 'router/app_router.dart';
+import 'utils/on_board_storage.dart';
 
-void main() {
-  runApp(MyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final hasSeenOnBoard = await OnBoardStorage.hasSeen();
+  runApp(MyApp(showOnBoard: !hasSeenOnBoard));
 }
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key, required this.showOnBoard});
 
-  final _router = AppRouter();
+  final bool showOnBoard;
+
+  late final _router = AppRouter(showOnBoard: showOnBoard);
 
   @override
   Widget build(BuildContext context) {
